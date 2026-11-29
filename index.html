@@ -47,10 +47,15 @@
       "saaslineup.com": "https://gum.co/u/rvyksxjq",
       "thesaasdir.com": "https://gum.co/u/chuqcz2c",
       "themicrosaasdir.com": "https://gum.co/u/oaidzc3c",
-      "indielineup.com": "https://gum.co/u/aaj1vasg"
+      "indielineup.com": "https://gum.co/u/aaj1vasg",
+      "github.com": "https://gum.co/u/haiyifqg",
+      "www.github.com": "https://gum.co/u/haiyifqg",
+      "bing.com": "https://gum.co/u/chj82puz",
+      "www.bing.com": "https://gum.co/u/chj82puz"
     };
     const source = new URLSearchParams(location.search).get("utm_source");
-    const target = trackedLinks[source];
+    const referrerHost = document.referrer ? new URL(document.referrer).hostname : "";
+    const target = trackedLinks[source] || trackedLinks[referrerHost];
     if (target) document.querySelectorAll("a.cta").forEach(link => { link.href = target; });
   })();
 </script>
